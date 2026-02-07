@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 35 30% 96%;
+    --foreground: 25 25% 14%;
+
+    --card: 33 25% 93%;
+    --card-foreground: 25 25% 14%;
+
+    --popover: 35 30% 96%;
+    --popover-foreground: 25 25% 14%;
+
+    --primary: 14 55% 45%;
+    --primary-foreground: 35 30% 96%;
+
+    --secondary: 35 25% 88%;
+    --secondary-foreground: 25 25% 14%;
+
+    --muted: 33 20% 91%;
+    --muted-foreground: 25 15% 45%;
+
+    --accent: 155 35% 28%;
+    --accent-foreground: 35 30% 96%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 20% 85%;
+    --input: 30 20% 85%;
+    --ring: 14 55% 45%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 33 25% 93%;
+    --sidebar-foreground: 25 25% 14%;
+    --sidebar-primary: 14 55% 45%;
+    --sidebar-primary-foreground: 35 30% 96%;
+    --sidebar-accent: 35 25% 88%;
+    --sidebar-accent-foreground: 25 25% 14%;
+    --sidebar-border: 30 20% 85%;
+    --sidebar-ring: 14 55% 45%;
+
+    /* Custom tokens */
+    --warm: 30 40% 80%;
+    --warm-dark: 25 30% 25%;
+    --cream: 38 40% 95%;
+    --coffee: 25 35% 30%;
+    --terracotta: 14 55% 45%;
+    --forest: 155 35% 28%;
+  }
+
+  .dark {
+    --background: 25 25% 8%;
+    --foreground: 35 30% 92%;
+
+    --card: 25 20% 12%;
+    --card-foreground: 35 30% 92%;
+
+    --popover: 25 25% 8%;
+    --popover-foreground: 35 30% 92%;
+
+    --primary: 14 55% 50%;
+    --primary-foreground: 25 25% 8%;
+
+    --secondary: 25 20% 18%;
+    --secondary-foreground: 35 30% 92%;
+
+    --muted: 25 15% 18%;
+    --muted-foreground: 30 15% 55%;
+
+    --accent: 155 35% 35%;
+    --accent-foreground: 35 30% 96%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 25 15% 20%;
+    --input: 25 15% 20%;
+    --ring: 14 55% 50%;
+
+    --sidebar-background: 25 20% 10%;
+    --sidebar-foreground: 35 30% 92%;
+    --sidebar-primary: 14 55% 50%;
+    --sidebar-primary-foreground: 25 25% 8%;
+    --sidebar-accent: 25 15% 18%;
+    --sidebar-accent-foreground: 35 30% 92%;
+    --sidebar-border: 25 15% 20%;
+    --sidebar-ring: 14 55% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 py-16 md:px-8 md:py-24 lg:px-16;
+  }
+
+  .section-title {
+    @apply font-heading text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-muted-foreground text-base md:text-lg max-w-2xl;
+  }
+
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl shadow-sm;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out both;
+  }
+
+  .animate-fade-up-delay-1 {
+    animation: fadeUp 0.6s ease-out 0.1s both;
+  }
+
+  .animate-fade-up-delay-2 {
+    animation: fadeUp 0.6s ease-out 0.2s both;
+  }
+
+  .animate-fade-up-delay-3 {
+    animation: fadeUp 0.6s ease-out 0.3s both;
+  }
+  .animate-slide-in-right {
+    animation: slideInRight 0.3s ease-out both;
+  }
+
+  .animate-slide-out-right {
+    animation: slideOutRight 0.3s ease-in both;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out both;
+  }
+}
+
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
